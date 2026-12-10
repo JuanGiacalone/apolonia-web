@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://verduleria-apolonia-mar-del-plata.vercel.app/sitemap.xml

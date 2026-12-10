@@ -1,0 +1,265 @@
+---
+import Layout from "../layouts/Layout.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { waLink, WA_MESSAGES } from "../lib/whatsapp";
+
+const MAPS_URL = "https://maps.app.goo.gl/v13xhn8Q6Z8ki4V27";
+
+const intenciones = [
+  {
+    emoji: "🛒",
+    titulo: "Hacer un pedido",
+    texto: "Decile al bot qué querés y te lo preparamos al toque.",
+    mensaje: WA_MESSAGES.pedido,
+    cta: "Pedir ahora",
+  },
+  {
+    emoji: "🍓",
+    titulo: "Consultar temporada y precios",
+    texto: "Qué está en su punto esta semana, cuánto sale y si hay stock.",
+    mensaje: WA_MESSAGES.temporada,
+    cta: "Preguntar qué hay",
+  },
+  {
+    emoji: "💬",
+    titulo: "Preguntar lo que sea",
+    texto: "Horarios, delivery, un producto puntual… escribinos sin vueltas.",
+    mensaje: WA_MESSAGES.consulta,
+    cta: "Hacer una consulta",
+  },
+];
+
+const pasos = [
+  {
+    numero: "1",
+    titulo: "Tocá el botón",
+    texto: "Un solo tap y se abre WhatsApp con tu mensaje ya escrito. Sin registro, sin app nueva.",
+  },
+  {
+    numero: "2",
+    titulo: "Decile qué querés",
+    texto: "El bot te atiende al instante: pedí, consultá precios de temporada o armá tu pedido a medida.",
+  },
+  {
+    numero: "3",
+    titulo: "Recibilo en tu casa o negocio",
+    texto: "Te lo llevamos a casa. Nuestro cadete te avisa cuando llega.",
+  },
+];
+---
+
+<Layout
+  title="Pedí por WhatsApp — Frutería y Verdulería"
+  description="Lo mejor de cada estación, en tu mesa. Escribinos por WhatsApp: el bot te atiende al instante, pedís en segundos y te lo llevamos sin cargo a Playa Grande, Mar del Plata."
+  ogImage="/fyv.jpg"
+>
+  <!-- Hero: fyv.jpg de fondo + único CTA dominante = WhatsApp -->
+  <section class="relative overflow-hidden bg-brand-red-dark">
+    <img
+      src="/fyv.jpg"
+      alt=""
+      aria-hidden="true"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+    <!-- Overlay para que el texto se lea sobre la foto -->
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-red-dark/90 via-brand-red-dark/60 to-black/20"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-brand-red-dark/80 to-transparent"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-16 sm:pb-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 sm:gap-14 lg:gap-16 items-center">
+        <!-- Columna de texto + CTA -->
+        <div>
+          <h1 class="font-serif text-4xl min-[430px]:text-5xl sm:text-6xl 2xl:text-7xl font-bold text-white leading-[1.08] mb-7 sm:mb-6 animate-fade-in-up">
+            Lo mejor de<br />
+            <span class="text-brand-gold">cada estación</span>,<br />
+            en tu mesa.
+          </h1>
+
+          <p class="text-white/85 text-lg sm:text-xl leading-relaxed mb-10 sm:mb-8 max-w-xl animate-fade-in-up" style="animation-delay: 0.2s;">
+            Escribinos por WhatsApp y pedí en segundos. Sin registro ni vueltas:
+            decinos qué querés y te lo llevamos.
+          </p>
+
+          <div class="animate-fade-in-up" style="animation-delay: 0.3s;">
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-3.5 px-8 py-4 sm:px-10 sm:py-5 bg-[#25D366] text-white font-semibold rounded-full hover:bg-[#22c35e] hover:-translate-y-0.5 transition-all text-lg sm:text-xl whitespace-nowrap shadow-xl shadow-[#25D366]/40"
+            >
+              <WhatsAppIcon class="w-7 h-7" />
+              Chatear por WhatsApp
+            </a>
+            <p class="text-center text-white/70 text-sm mt-4 sm:mt-3">
+              Se abre WhatsApp con el mensaje listo para enviar.
+              <a href="#como-funciona" class="block mt-1.5 w-fit mx-auto underline underline-offset-2 hover:text-white transition-colors">Ver cómo funciona ↓</a>
+            </p>
+          </div>
+
+          <ul class="flex flex-wrap gap-2.5 sm:gap-2 mt-10 sm:mt-8 text-sm text-white/80 animate-fade-in-up" style="animation-delay: 0.4s;">
+            <li class="px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">🚚 Delivery a domicilio</li>
+            <li class="px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15">
+              <a href={MAPS_URL} target="_blank" rel="noopener" class="hover:text-white transition-colors" title="Ver en Google Maps">📍 Alem 3589, Mar del Plata</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ejemplo de chat: muestra qué pasa al tocar el botón -->
+        <div class="animate-fade-in-up" style="animation-delay: 0.35s;">
+          <div class="max-w-sm mx-auto lg:ml-auto">
+          <div class="bg-[#ECE5DD] rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-[#075E54] text-white px-4 py-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-brand-gold flex items-center justify-center font-serif font-bold text-brand-red-dark">A</span>
+              <div class="leading-tight">
+                <p class="font-semibold text-sm">Apolonia</p>
+                <p class="text-xs text-white/70">en línea · bot</p>
+              </div>
+              <WhatsAppIcon class="w-5 h-5 ml-auto text-white/70" />
+            </div>
+            <div class="px-4 py-6 sm:py-4 space-y-4 sm:space-y-2.5 text-sm leading-relaxed">
+              <p class="ml-auto w-fit max-w-[82%] bg-[#DCF8C6] rounded-xl rounded-tr-none px-4 py-3 sm:px-3 sm:py-2 shadow-sm">
+                Hola! ¿Tienen frutillas <span class="whitespace-nowrap">hoy? 🍓</span>
+              </p>
+              <p class="w-fit max-w-[85%] bg-white rounded-xl rounded-tl-none px-4 py-3 sm:px-3 sm:py-2 shadow-sm">
+                ¡Hola! Sí 🙌 Frutilla de Coronda $4.500/kg, recién llegada.
+                ¿Cuánto te preparo?
+              </p>
+              <p class="ml-auto w-fit max-w-[80%] bg-[#DCF8C6] rounded-xl rounded-tr-none px-4 py-3 sm:px-3 sm:py-2 shadow-sm">
+                1 kg, porfa
+              </p>
+              <p class="w-fit max-w-[85%] bg-white rounded-xl rounded-tl-none px-4 py-3 sm:px-3 sm:py-2 shadow-sm">
+                Perfecto, a que dirección te lo alcanzamos?
+              </p>
+            </div>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener"
+              class="flex items-center justify-center gap-2.5 bg-white px-5 py-4 text-sm font-semibold leading-snug text-[#128C7E] hover:bg-[#25D366] hover:text-white transition-colors"
+            >
+              <WhatsAppIcon class="w-5 h-5 shrink-0" />
+              Empezar mi chat así de fácil
+            </a>
+          </div>
+          <p class="text-center text-white/70 text-sm mt-6 sm:mt-4">
+            Así de simple: tocás el botón y el bot sigue la conversación.
+          </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué podés hacer por WhatsApp -->
+  <section class="py-20 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 sm:mb-12">
+        <p class="font-hand text-brand-terracotta text-lg mb-3 sm:mb-2">💬 Todo por chat</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-red-dark">
+          ¿Qué querés hacer?
+        </h2>
+        <p class="text-brand-charcoal-soft mt-4 sm:mt-3 max-w-xl mx-auto">
+          Cada botón abre WhatsApp con el mensaje escrito. Solo tenés que enviarlo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6">
+        {intenciones.map((item) => (
+          <a
+            href={waLink(item.mensaje)}
+            target="_blank"
+            rel="noopener"
+            class="group bg-white rounded-[--radius-brand] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+          >
+            <span class="text-4xl mb-6 sm:mb-4 block">{item.emoji}</span>
+            <h3 class="font-serif text-xl font-semibold text-brand-charcoal mb-3 sm:mb-2 group-hover:text-brand-red transition-colors">
+              {item.titulo}
+            </h3>
+            <p class="text-sm text-brand-charcoal-soft leading-relaxed mb-8 sm:mb-6">{item.texto}</p>
+            <span class="inline-flex items-center gap-2 font-semibold text-[#128C7E] group-hover:text-[#25D366] transition-colors">
+              <WhatsAppIcon class="w-5 h-5" />
+              {item.cta}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como-funciona" class="py-20 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 sm:mb-16">
+        <p class="font-hand text-brand-terracotta text-lg mb-3 sm:mb-2">Así de simple</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-red-dark">
+          Pedir lleva menos de un minuto
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-8">
+        {pasos.map((paso) => (
+          <div class="text-center">
+            <div class="w-16 h-16 mx-auto mb-6 sm:mb-4 rounded-full bg-brand-red/10 flex items-center justify-center">
+              <span class="font-serif text-2xl font-bold text-brand-red">{paso.numero}</span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-brand-charcoal mb-3 sm:mb-2">{paso.titulo}</h3>
+            <p class="text-sm text-brand-charcoal-soft leading-relaxed max-w-xs mx-auto">{paso.texto}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-14 sm:mt-12">
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-3.5 px-7 py-4 sm:px-8 bg-[#25D366] text-white font-medium rounded-full hover:bg-[#22c35e] transition-all text-base sm:text-lg whitespace-nowrap shadow-lg shadow-[#25D366]/30"
+        >
+          <WhatsAppIcon class="w-6 h-6" />
+          Probar ahora — es gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final: la misma foto, cierre de conversión -->
+  <section class="relative overflow-hidden bg-brand-red-dark">
+    <img
+      src="/fyv.jpg"
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover object-bottom opacity-40"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-red-dark via-brand-red-dark/70 to-brand-red-dark/40"></div>
+
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+      <p class="font-hand text-brand-gold-light text-xl mb-5 sm:mb-4">🍎 ¿Y hoy qué comemos?</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight mb-8 sm:mb-6">
+        Tu próxima compra empieza<br />con un mensaje.
+      </h2>
+      <p class="text-white/75 text-lg leading-relaxed mb-12 sm:mb-10 max-w-xl mx-auto">
+        Escribinos ahora y el bot te ayuda a armar el pedido en segundos.
+        Fresco, de estación y sin cargo en Playa Grande.
+      </p>
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex w-full sm:w-auto items-center justify-center gap-3.5 px-8 py-4 sm:px-10 sm:py-5 bg-[#25D366] text-white font-semibold rounded-full hover:bg-[#22c35e] hover:-translate-y-0.5 transition-all text-lg sm:text-xl whitespace-nowrap shadow-xl shadow-[#25D366]/40"
+      >
+        <WhatsAppIcon class="w-7 h-7" />
+        Chatear por WhatsApp
+      </a>
+      <p class="text-white/60 text-sm mt-7 sm:mt-5">
+        Lunes a sábados ·
+        <a href={MAPS_URL} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-white transition-colors">Leandro N. Alem 3589, Playa Grande</a> ·
+        Consultá el horario por chat
+      </p>
+    </div>
+  </section>
+</Layout>

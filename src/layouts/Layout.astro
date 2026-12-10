@@ -1,0 +1,230 @@
+---
+import "../styles/global.css";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import { waLink } from "../lib/whatsapp";
+
+export interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description = "Lo mejor de cada estación, en tu mesa. Pedí por WhatsApp — el bot te atiende al instante y te lo llevamos sin cargo a Playa Grande, Mar del Plata." } = Astro.props;
+
+const canonicalURL = Astro.url;
+const ogImage = Astro.props.ogImage || "/fyv.jpg";
+const MAPS_URL = "https://maps.app.goo.gl/v13xhn8Q6Z8ki4V27";
+---
+
+<!DOCTYPE html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#9B1D20" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Apolonia" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon-192.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title} | Apolonia</title>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Apolonia",
+      "description": "Frutería y verdulería de estación en Playa Grande, Mar del Plata",
+      "image": "https://apolonia-mdp.vercel.app/icons/icon-512.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Leandro N. Alem 3589",
+        "addressLocality": "Mar del Plata",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "hasMap": "https://maps.app.goo.gl/v13xhn8Q6Z8ki4V27",
+      "telephone": "+5492235833114",
+      "url": "https://apolonia-mdp.vercel.app",
+      "priceRange": "$",
+      "areaServed": "Playa Grande, Mar del Plata",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 bg-brand-cream/90 backdrop-blur-md border-b border-brand-cream-dark">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2 no-underline">
+          <span class="font-serif text-2xl font-bold text-brand-red">Apolonia<span class="text-brand-gold">.</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/nosotros" class="text-sm font-medium text-brand-charcoal-soft hover:text-brand-red transition-colors">
+            Nosotros
+          </a>
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#25D366] text-white text-sm font-medium rounded-full hover:bg-[#22c35e] transition-all shadow-sm shadow-[#25D366]/30"
+          >
+            <WhatsAppIcon class="w-4 h-4 shrink-0" />
+            Pedir por WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile: solo menú (el botón flotante de WhatsApp queda como CTA) -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-charcoal" aria-label="Menú">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-red-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14 sm:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 sm:gap-8">
+          <!-- Brand -->
+          <div>
+            <span class="font-serif text-xl font-bold">Apolonia<span class="text-brand-gold">.</span></span>
+            <p class="mt-4 sm:mt-3 text-sm text-white/60 leading-relaxed">
+              Frutería y verdulería de estación en Playa Grande, Mar del Plata. 
+              Lo mejor de cada estación, en tu mesa.
+            </p>
+          </div>
+
+          <!-- Links -->
+          <div>
+            <h4 class="font-medium text-sm mb-5 sm:mb-4 uppercase tracking-wider text-white/40">Navegación</h4>
+            <ul class="space-y-3 sm:space-y-2">
+              <li><a href="/catalogo" class="text-sm text-white/60 hover:text-white transition-colors">Catálogo</a></li>
+              <li><a href="/estacion" class="text-sm text-white/60 hover:text-white transition-colors">Frutas y Verduras de Estación</a></li>
+              <li><a href="/nosotros" class="text-sm text-white/60 hover:text-white transition-colors">Sobre Apolonia</a></li>
+              <li><a href="/carrito" class="text-sm text-white/60 hover:text-white transition-colors">Mi Pedido</a></li>
+            </ul>
+          </div>
+
+          <!-- Contacto -->
+          <div>
+            <h4 class="font-medium text-sm mb-5 sm:mb-4 uppercase tracking-wider text-white/40">Contacto</h4>
+            <ul class="space-y-3 sm:space-y-2 text-sm text-white/60">
+              <li>
+                <a href={MAPS_URL} target="_blank" rel="noopener" class="hover:text-white transition-colors">
+                  📍 Leandro N. Alem 3589, Playa Grande
+                </a>
+              </li>
+              <li>Mar del Plata, Argentina</li>
+              <li>
+                <a href={MAPS_URL} target="_blank" rel="noopener" class="text-brand-gold hover:text-brand-gold-light transition-colors">
+                  Cómo llegar →
+                </a>
+              </li>
+              <li>
+                <a href={waLink()} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-brand-gold hover:text-brand-gold-light transition-colors">
+                  <WhatsAppIcon class="w-4 h-4" />
+                  Pedí por WhatsApp →
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/30">
+          © {new Date().getFullYear()} Apolonia. Todos los derechos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp: la conversión siempre a un tap -->
+    <a
+      href={waLink()}
+      target="_blank"
+      rel="noopener"
+      aria-label="Chatear por WhatsApp con Apolonia"
+      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2.5 p-4 sm:pl-5 sm:pr-6 sm:py-4 rounded-full bg-[#25D366] text-white font-semibold shadow-xl shadow-[#25D366]/40 hover:bg-[#22c35e] hover:-translate-y-0.5 transition-all animate-wa-pulse"
+      style="margin-bottom: env(safe-area-inset-bottom);"
+    >
+      <span class="relative flex">
+        <WhatsAppIcon class="w-6 h-6" />
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#25D366]"></span>
+      </span>
+      <span class="hidden sm:inline">Chateá con Apolonia</span>
+    </a>
+
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            // SW registration failed — offline support not available
+          });
+        });
+      }
+    </script>
+
+    <!-- Mobile Menu Script -->
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          // Simple mobile menu toggle — se expande con CSS si se necesita
+          const nav = document.querySelector('.hidden.md\\:flex');
+          if (nav) {
+            nav.classList.toggle('!flex');
+            nav.classList.toggle('!flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-brand-cream');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('border-b');
+            nav.classList.toggle('border-brand-cream-dark');
+            nav.classList.toggle('shadow-lg');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
